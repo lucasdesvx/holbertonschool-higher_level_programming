@@ -14,18 +14,52 @@ Exception: area() is not implemented
 Validation d'entiers valides :
 >>> bg.integer_validator("my_int", 12)
 >>> bg.integer_validator("width", 89)
+>>> bg.integer_validator("age", 1)
+
+Validation sans valeur :
+>>> bg.integer_validator("age")
+Traceback (most recent call last):
+TypeError: BaseGeometry.integer_validator() missing 1 required positional argument: 'value'
 
 Validation de type (TypeError) :
 >>> bg.integer_validator("name", "John")
 Traceback (most recent call last):
 TypeError: name must be an integer
 
+>>> bg.integer_validator("age", "4")
+Traceback (most recent call last):
+TypeError: age must be an integer
+
+>>> bg.integer_validator("age", (4,))
+Traceback (most recent call last):
+TypeError: age must be an integer
+
+>>> bg.integer_validator("age", [3])
+Traceback (most recent call last):
+TypeError: age must be an integer
+
 >>> bg.integer_validator("is_active", True)
 Traceback (most recent call last):
 TypeError: is_active must be an integer
 
+>>> bg.integer_validator("age", {3, 4})
+Traceback (most recent call last):
+TypeError: age must be an integer
+
+>>> bg.integer_validator("age", None)
+Traceback (most recent call last):
+TypeError: age must be an integer
+
+>>> bg.integer_validator("age", 13.5)
+Traceback (most recent call last):
+TypeError: age must be an integer
+
 Validation de valeur (ValueError) :
 >>> bg.integer_validator("age", 0)
+Traceback (most recent call last):
+ValueError: age must be greater than 0
+
+>>> bg.integer_validator("age", -4)
 Traceback (most recent call last):
 ValueError: age must be greater than 0
 
